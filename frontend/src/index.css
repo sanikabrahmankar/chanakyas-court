@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-canvas: #1e2433;
+    --bg-surface: #272f42;
+    --bg-elevated: #333e57;
+    --border-subtle: #475569;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --accent-gold: #d4af37;
+  }
+
+  html,
+  body,
+  #root {
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+/* Halo stroke behind Realm & Alliance Map SVG labels for readability over edges */
+.map-svg-label {
+  paint-order: stroke;
+  stroke: #272f42;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+/* Subtle custom scrollbars for chronicle, whisper, and ruling panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-subtle);
+}
